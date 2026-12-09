@@ -1,93 +1,177 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Web Aset Ibra</title><link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Standar Ibra — Perpustakaan Aset Pribadi</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter,system-ui,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:40px 20px 70px}
-h1{font-family:Anton;font-size:clamp(38px,7vw,72px);margin:0;text-transform:uppercase}
-h1 span{background:linear-gradient(90deg,#00D9FF,#7A3CFF,#FF00A8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#a8a8b8}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
-input,select,textarea{background:#0b0b16;border:1px solid #26263a;border-radius:12px;color:#fff;padding:12px 14px;font:inherit}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#00D9FF}
-button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:linear-gradient(90deg,#00D9FF,#7A3CFF,#FF00A8);color:#fff}
-.ghost{background:transparent;border:1px solid #26263a;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{border:1px solid #26263a;border-radius:18px;padding:20px;background:#0b0b16}
-.card small{color:#00D9FF;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.card h3{margin:8px 0;font-family:"Space Grotesk"}
-.card p{color:#a8a8b8;font-size:14px;line-height:1.55}
-.swatch{height:64px;border-radius:12px;margin-bottom:14px;border:1px solid #26263a}
-.specimen{font-size:34px;line-height:1.15;margin-bottom:10px}
-.actions{display:flex;gap:8px;margin-top:14px}.actions button{padding:8px 12px;font-size:13px}
-form{display:none;grid-template-columns:1fr 1fr;gap:12px;border:1px solid #26263a;border-radius:18px;padding:20px;margin-bottom:24px;background:#0b0b16}
-form.open{display:grid}form textarea{grid-column:1/-1;min-height:80px}
-@media(max-width:640px){form{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<p style="color:#00D9FF;font-weight:700;letter-spacing:.1em">STANDAR PRIBADI</p>
-<h1>Web Aset <span>Ibra</span></h1>
-<p class="sub">Font, warna, logo, ikon, gambar, dan komponen yang kupakai, lengkap dengan aturan pakainya.</p>
-<div class="bar">
-<input id="q" type="search" placeholder="Cari aset..." style="flex:1;min-width:200px">
-<select id="cat"><option value="">Semua kategori</option><option>Font</option><option>Warna</option><option>Logo</option><option>Ikon</option><option>Gambar</option><option>Komponen</option></select>
-<button class="primary" id="addBtn" type="button">Tambah aset</button>
-<button class="ghost" id="mdBtn" type="button">Unduh ringkasan .md</button>
-</div>
+:root{--bg:#050505;--surface:#0c0f12;--surface2:#12171c;--text:#f4f7f8;--dim:#8a97a3;--border:#232b33;--accent:#00d9ff;--ungu:#7a3cff;--magenta:#ff00a8;--on-accent:#001318;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+.hero{position:relative;padding:40px 0 32px;overflow:hidden}
+.glow{position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,217,255,.35),rgba(122,60,255,.18),transparent 70%);filter:blur(60px);opacity:.5;pointer-events:none}
+.eyebrow{font-family:"Space Grotesk";font-size:12px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase}
+h1{font-family:Anton;font-size:clamp(60px,10vw,96px);line-height:.95;margin:14px 0;text-transform:uppercase}
+h1 .cyan{color:var(--accent)}
+.lead{color:var(--dim);max-width:576px;line-height:1.6}
+.btn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.stats{display:flex;gap:44px;flex-wrap:wrap}
+.stats small{display:block;font-size:12px;letter-spacing:.15em;color:var(--dim);text-transform:uppercase}
+.stats b{font-family:Anton;font-size:30px;font-weight:400}
+.palette{display:flex;height:56px}
+.palette button{flex:1;border:0;cursor:pointer;position:relative;color:#fff;font-family:"Space Grotesk";font-size:11px;font-weight:700;text-transform:uppercase}
+.palette button span{opacity:0}.palette button:hover span{opacity:1}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:14px 0}
+.toolbar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--text);padding:11px 18px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+#q{flex:1;min-width:220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.chip{border:1px solid var(--border);background:transparent;color:var(--dim);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px}
+.chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+section.cat{margin:48px 0}
+.cat-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid #fff;padding-bottom:12px}
+.cat-head h2{font-family:Anton;font-size:36px;margin:0;text-transform:uppercase;font-weight:400}
+.cat-head .n{color:var(--accent);font-family:"Space Grotesk"}
+.cat-head .hint{color:var(--dim);font-size:14px}
+.cat-head .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.preview{height:160px;display:flex;flex-direction:column;justify-content:center;padding:20px;position:relative}
+.preview .aa{font-size:48px;line-height:1}
+.preview .sample{color:var(--dim);margin-top:10px;font-size:14px}
+.badge-file{position:absolute;top:12px;right:12px;background:var(--magenta);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px}
+.swatch{height:160px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end}
+.swatch .hex{font-family:Anton;font-size:36px}
+.grad{height:160px;background:linear-gradient(90deg,#00d9ff,#7a3cff,#ff00a8)}
+.checker{height:160px;background:repeating-conic-gradient(#1a2129 0 25%,#12171c 0 50%) 0 0/24px 24px}
+.body{padding:16px}
+.body h3{margin:0 0 8px;font-size:18px}
+.proj{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+.val{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.4);border-radius:8px;padding:8px 12px;font-family:"Space Grotesk";font-size:13px;color:var(--dim)}
+.val button{background:none;border:0;color:var(--dim);cursor:pointer;font:inherit}
+.rule{color:var(--dim);font-size:14px;line-height:1.55}.rule b{color:var(--text)}
+.foot{display:flex;gap:8px;border-top:1px solid var(--border);padding:12px 16px}
+.foot button{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:13px}
+.empty{width:100%;border:1px dashed var(--border);background:transparent;color:var(--dim);border-radius:var(--radius);padding:32px;cursor:pointer;font:inherit;margin-top:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.open{display:flex}
+.panel{background:var(--surface);border-radius:24px;padding:28px;width:100%;max-width:512px}
+.panel h2{font-family:Anton;font-size:30px;margin:0 0 18px;text-transform:uppercase;font-weight:400}
+.panel h2 span{color:var(--accent)}
+.panel form{display:grid;gap:12px}
+.panel input,.panel select,.panel textarea{border-radius:12px;background:rgba(0,0,0,.4);width:100%}
+.panel textarea{min-height:84px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid rgba(0,217,255,.5);border-radius:999px;padding:10px 22px;display:none;z-index:30}
+@media(max-width:640px){.cat-head .hint{display:none}.wrap{padding:0 16px}}
+</style></head><body>
+<header class="hero"><div class="glow"></div><div class="wrap">
+<p class="eyebrow">Perpustakaan aset pribadi</p>
+<h1>Standar<br><span class="cyan">Ibra.</span></h1>
+<p class="lead">Font, warna, logo, ikon, gambar, dan komponen yang kupakai, lengkap dengan aturan pakainya, supaya standar desainku konsisten di semua proyek.</p>
+<div class="row"><button class="btn primary" id="addBtn">+ Tambah aset</button>
+<button class="btn" id="copyBtn">Salin ringkasan</button><button class="btn" id="mdBtn">Unduh .md</button></div>
+<div class="stats" id="stats"></div>
+</div></header>
+<div class="palette" id="palette"></div>
+<div class="toolbar"><div class="wrap">
+<input id="q" type="search" placeholder="Cari nama, nilai, aturan, proyek…">
+<select id="projFilter"><option value="">Semua proyek</option></select>
+<select id="sort"><option value="cat">Per kategori</option><option value="name">Nama A–Z</option><option value="recent">Terakhir diubah</option></select>
+<div class="chips" id="chips"></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<div class="modal" id="modal"><div class="panel">
+<h2 id="modalTitle">Tambah <span>aset</span></h2>
 <form id="form">
 <input id="fName" placeholder="Nama aset" required>
 <select id="fCat"><option>Font</option><option>Warna</option><option>Logo</option><option>Ikon</option><option>Gambar</option><option>Komponen</option></select>
 <input id="fValue" placeholder="Nilai / link (mis. #00D9FF)">
 <input id="fProject" placeholder="Proyek terkait">
 <textarea id="fRule" placeholder="Aturan pakai"></textarea>
-<button class="primary" type="submit">Simpan</button>
-<button class="ghost" type="button" id="cancelBtn">Batal</button>
-</form>
-<div class="grid" id="grid"></div>
-</div>
+<div class="row" style="margin:0"><button class="btn" type="button" id="cancelBtn">Batal</button>
+<button class="btn primary" type="submit" style="flex:1">Simpan</button></div>
+</form></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const KEY="assets-ibra-v1";
+const KEY="assets-ibra-v1",CATS=["Font","Warna","Logo","Ikon","Gambar","Komponen"];
+const HINTS={Font:"Specimen dan aturan tipografi",Warna:"Palet dan peran tiap warna",Logo:"Logo dan variannya",Ikon:"Set ikon yang dipakai",Gambar:"Foto dan ilustrasi",Komponen:"Pola UI dan prinsip desain"};
 const seed=[
 {name:"Anton",cat:"Font",value:"Anton",project:"AtlasPlay",rule:"Judul display besar, uppercase, satu kata aksen."},
 {name:"Rubik",cat:"Font",value:"Rubik",project:"AtlasPlay",rule:"Judul sekunder dan label tebal."},
 {name:"Space Grotesk",cat:"Font",value:"Space Grotesk",project:"AtlasPlay",rule:"Subjudul dan angka."},
 {name:"Inter",cat:"Font",value:"Inter",project:"AtlasPlay",rule:"Teks isi dan UI."},
-{name:"Chomsky",cat:"Font",value:"Chomsky",project:"Benedictech",rule:"Masthead gaya koran klasik. File font self-hosted."},
+{name:"Chomsky",cat:"Font",value:"Chomsky",project:"Benedictech",rule:"Masthead gaya koran klasik. File font self-hosted.",noFile:true},
 {name:"Cyan Arena",cat:"Warna",value:"#00D9FF",project:"AtlasPlay",rule:"Aksen dominan tunggal."},
 {name:"Ungu Arena",cat:"Warna",value:"#7A3CFF",project:"AtlasPlay",rule:"Aksen pendukung, hemat."},
 {name:"Magenta Arena",cat:"Warna",value:"#FF00A8",project:"AtlasPlay",rule:"Aksen pendukung, hemat."},
 {name:"Hitam Arena",cat:"Warna",value:"#050505",project:"AtlasPlay",rule:"Latar utama."},
-{name:"Prinsip anti-slop",cat:"Komponen",value:"",project:"Semua proyek",rule:"Satu metafora kuat, satu aksen dominan, detail live, hindari tampilan generik/template."}
+{name:"Prinsip Anti-Slop",cat:"Komponen",value:"",project:"Semua proyek",rule:"Satu metafora kuat, satu aksen dominan, detail live, hindari tampilan generik/template."}
 ];
 let assets;try{assets=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){assets=seed}
-let editIdx=-1;
+let activeCat="",editIdx=-1;
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(assets))}
-function render(){
- const q=document.getElementById("q").value.toLowerCase(),cat=document.getElementById("cat").value;
- document.getElementById("grid").innerHTML=assets.map((a,i)=>({a,i}))
- .filter(({a})=>(!cat||a.cat===cat)&&JSON.stringify(a).toLowerCase().includes(q))
- .map(({a,i})=>`<article class="card">
- ${a.cat==="Warna"&&a.value?`<div class="swatch" style="background:${esc(a.value)}"></div>`:""}
- ${a.cat==="Font"?`<div class="specimen" style="font-family:'${esc(a.value||a.name)}'">Arena 123</div>`:""}
- <small>${esc(a.cat)}${a.project?" · "+esc(a.project):""}</small><h3>${esc(a.name)}</h3>
- ${a.value?`<p><b>${esc(a.value)}</b></p>`:""}<p>${esc(a.rule)}</p>
- <div class="actions"><button class="ghost" data-copy="${i}">Salin nilai</button>
- <button class="ghost" data-edit="${i}">Edit</button><button class="ghost" data-del="${i}">Hapus</button></div></article>`).join("")
- ||"<p>Tidak ada aset yang cocok.</p>";
- document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(assets[b.dataset.copy].value||assets[b.dataset.copy].name));
- document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Hapus aset ini?")){assets.splice(b.dataset.del,1);save();render()}});
- document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editIdx=+b.dataset.edit;const a=assets[editIdx];
-  fName.value=a.name;fCat.value=a.cat;fValue.value=a.value;fProject.value=a.project;fRule.value=a.rule;form.classList.add("open")});
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function summary(){return "# Standar Aset Ibra\n\n"+assets.map(a=>`## ${a.name} (${a.cat})\n- Nilai: ${a.value||"-"}\n- Proyek: ${a.project||"-"}\n- Aturan: ${a.rule}`).join("\n\n")}
+function preview(a){
+ if(a.cat==="Font")return `<div class="preview">${a.noFile?'<span class="badge-file">File belum diunggah — specimen belum asli</span>':""}<div class="aa" style="font-family:'${esc(a.value||a.name)}'">Aa ${esc(a.name)}</div><div class="sample">Ruang VIP 7 · 21.00–23.00 · Rp40.000</div></div>`;
+ if(a.cat==="Warna")return `<div class="swatch" style="background:${esc(a.value)}"><small>${esc(a.project)}</small><div class="hex">${esc(a.value)}</div></div>`;
+ if(a.cat==="Komponen")return `<div class="grad"></div>`;
+ return `<div class="checker"></div>`;
 }
-const form=document.getElementById("form");
-document.getElementById("addBtn").onclick=()=>{editIdx=-1;form.reset();form.classList.toggle("open")};
-document.getElementById("cancelBtn").onclick=()=>form.classList.remove("open");
-form.onsubmit=e=>{e.preventDefault();const a={name:fName.value.trim(),cat:fCat.value,value:fValue.value.trim(),project:fProject.value.trim(),rule:fRule.value.trim()};
- if(editIdx>=0)assets[editIdx]=a;else assets.push(a);save();form.classList.remove("open");render()};
-document.getElementById("q").oninput=render;document.getElementById("cat").onchange=render;
-document.getElementById("mdBtn").onclick=()=>{
- const md="# Standar Aset Ibra\n\n"+assets.map(a=>`## ${a.name} (${a.cat})\n- Nilai: ${a.value||"-"}\n- Proyek: ${a.project||"-"}\n- Aturan: ${a.rule}`).join("\n\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));a.download="standar-aset-ibra.md";a.click()};
+function render(){
+ const projects=[...new Set(assets.map(a=>a.project).filter(Boolean))];
+ $("stats").innerHTML=`<div><small>Total aset</small><b>${assets.length}</b></div>
+ <div><small>Kategori terisi</small><b>${CATS.filter(c=>assets.some(a=>a.cat===c)).length}/6</b></div>
+ <div><small>Proyek terkait</small><b>${projects.length}</b></div>`;
+ $("palette").innerHTML=assets.filter(a=>a.cat==="Warna"&&/^#/.test(a.value))
+  .map(a=>`<button style="background:${esc(a.value)}" data-hex="${esc(a.value)}"><span>${esc(a.value)}</span></button>`).join("");
+ document.querySelectorAll("[data-hex]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.hex);toast("Disalin "+b.dataset.hex)});
+ const pf=$("projFilter"),cur=pf.value;
+ pf.innerHTML='<option value="">Semua proyek</option>'+projects.map(p=>`<option ${p===cur?"selected":""}>${esc(p)}</option>`).join("");
+ $("chips").innerHTML=[["",`Semua ${assets.length}`],...CATS.map(c=>[c,`${c} ${assets.filter(a=>a.cat===c).length}`])]
+  .map(([c,label])=>`<button class="chip ${activeCat===c?"active":""}" data-cat="${c}">${label}</button>`).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render()});
+ const q=$("q").value.toLowerCase(),proj=pf.value,sort=$("sort").value;
+ let list=assets.map((a,i)=>({a,i})).filter(({a})=>(!activeCat||a.cat===activeCat)&&(!proj||a.project===proj)&&JSON.stringify(a).toLowerCase().includes(q));
+ if(sort==="name")list.sort((x,y)=>x.a.name.localeCompare(y.a.name));
+ if(sort==="recent")list.reverse();
+ const cats=sort==="cat"?CATS.filter(c=>!activeCat||c===activeCat):[null];
+ $("main").innerHTML=cats.map(c=>{
+  const items=c?list.filter(({a})=>a.cat===c):list;
+  const head=c?`<div class="cat-head"><h2>${c}</h2><span class="n">${items.length} aset</span><span class="hint">${HINTS[c]}</span><span class="sp"></span><button class="btn" data-add="${c}">+ Tambah</button></div>`:"";
+  if(c&&!items.length)return `<section class="cat">${head}<button class="empty" data-add="${c}">Belum ada aset ${c.toLowerCase()}. Ketuk untuk tambah yang pertama.</button></section>`;
+  return `<section class="cat">${head}<div class="grid">${items.map(({a,i})=>`
+   <article class="card">${preview(a)}<div class="body"><h3>${esc(a.name)}</h3>
+   ${a.project?`<span class="proj">${esc(a.project)}</span>`:""}
+   ${a.value?`<div class="val"><span>${esc(a.value)}</span><button data-copy="${i}">Salin</button></div>`:""}
+   <p class="rule"><b>Aturan pakai:</b> ${esc(a.rule)}</p></div>
+   <div class="foot"><button data-edit="${i}">Edit</button><button data-del="${i}">Hapus</button></div></article>`).join("")}</div></section>`;
+ }).join("")||"<p style='color:var(--dim)'>Tidak ada aset yang cocok.</p>";
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>openForm(-1,b.dataset.add));
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(assets[b.dataset.copy].value);toast("Nilai disalin")});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Hapus aset ini?")){assets.splice(b.dataset.del,1);save();render();toast("Aset dihapus")}});
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(+b.dataset.edit));
+}
+function openForm(idx,cat){
+ editIdx=idx;$("form").reset();
+ $("modalTitle").innerHTML=idx>=0?'Edit <span>aset</span>':'Tambah <span>aset</span>';
+ if(idx>=0){const a=assets[idx];fName.value=a.name;fCat.value=a.cat;fValue.value=a.value;fProject.value=a.project;fRule.value=a.rule}
+ else if(cat)fCat.value=cat;
+ $("modal").classList.add("open");
+}
+$("addBtn").onclick=()=>openForm(-1);
+$("cancelBtn").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("open")};
+$("form").onsubmit=e=>{e.preventDefault();
+ const a={name:fName.value.trim(),cat:fCat.value,value:fValue.value.trim(),project:fProject.value.trim(),rule:fRule.value.trim()};
+ if(editIdx>=0)assets[editIdx]={...assets[editIdx],...a};else assets.push(a);
+ save();$("modal").classList.remove("open");render();toast("Aset tersimpan")};
+$("q").oninput=render;$("projFilter").onchange=render;$("sort").onchange=render;
+$("copyBtn").onclick=()=>{navigator.clipboard.writeText(summary());toast("Ringkasan disalin")};
+$("mdBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([summary()],{type:"text/markdown"}));a.download="standar-aset-ibra.md";a.click()};
 save();render();
 </script></body></html>
