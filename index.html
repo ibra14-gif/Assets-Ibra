@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Aset Ibra</title><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 20px 70px}
+h1{font-family:Anton;font-size:clamp(38px,7vw,72px);margin:0;text-transform:uppercase}
+h1 span{background:linear-gradient(90deg,#00D9FF,#7A3CFF,#FF00A8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#a8a8b8}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+input,select,textarea{background:#0b0b16;border:1px solid #26263a;border-radius:12px;color:#fff;padding:12px 14px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#00D9FF}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:linear-gradient(90deg,#00D9FF,#7A3CFF,#FF00A8);color:#fff}
+.ghost{background:transparent;border:1px solid #26263a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{border:1px solid #26263a;border-radius:18px;padding:20px;background:#0b0b16}
+.card small{color:#00D9FF;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.card h3{margin:8px 0;font-family:"Space Grotesk"}
+.card p{color:#a8a8b8;font-size:14px;line-height:1.55}
+.swatch{height:64px;border-radius:12px;margin-bottom:14px;border:1px solid #26263a}
+.specimen{font-size:34px;line-height:1.15;margin-bottom:10px}
+.actions{display:flex;gap:8px;margin-top:14px}.actions button{padding:8px 12px;font-size:13px}
+form{display:none;grid-template-columns:1fr 1fr;gap:12px;border:1px solid #26263a;border-radius:18px;padding:20px;margin-bottom:24px;background:#0b0b16}
+form.open{display:grid}form textarea{grid-column:1/-1;min-height:80px}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<p style="color:#00D9FF;font-weight:700;letter-spacing:.1em">STANDAR PRIBADI</p>
+<h1>Web Aset <span>Ibra</span></h1>
+<p class="sub">Font, warna, logo, ikon, gambar, dan komponen yang kupakai, lengkap dengan aturan pakainya.</p>
+<div class="bar">
+<input id="q" type="search" placeholder="Cari aset..." style="flex:1;min-width:200px">
+<select id="cat"><option value="">Semua kategori</option><option>Font</option><option>Warna</option><option>Logo</option><option>Ikon</option><option>Gambar</option><option>Komponen</option></select>
+<button class="primary" id="addBtn" type="button">Tambah aset</button>
+<button class="ghost" id="mdBtn" type="button">Unduh ringkasan .md</button>
+</div>
+<form id="form">
+<input id="fName" placeholder="Nama aset" required>
+<select id="fCat"><option>Font</option><option>Warna</option><option>Logo</option><option>Ikon</option><option>Gambar</option><option>Komponen</option></select>
+<input id="fValue" placeholder="Nilai / link (mis. #00D9FF)">
+<input id="fProject" placeholder="Proyek terkait">
+<textarea id="fRule" placeholder="Aturan pakai"></textarea>
+<button class="primary" type="submit">Simpan</button>
+<button class="ghost" type="button" id="cancelBtn">Batal</button>
+</form>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+const KEY="assets-ibra-v1";
+const seed=[
+{name:"Anton",cat:"Font",value:"Anton",project:"AtlasPlay",rule:"Judul display besar, uppercase, satu kata aksen."},
+{name:"Rubik",cat:"Font",value:"Rubik",project:"AtlasPlay",rule:"Judul sekunder dan label tebal."},
+{name:"Space Grotesk",cat:"Font",value:"Space Grotesk",project:"AtlasPlay",rule:"Subjudul dan angka."},
+{name:"Inter",cat:"Font",value:"Inter",project:"AtlasPlay",rule:"Teks isi dan UI."},
+{name:"Chomsky",cat:"Font",value:"Chomsky",project:"Benedictech",rule:"Masthead gaya koran klasik. File font self-hosted."},
+{name:"Cyan Arena",cat:"Warna",value:"#00D9FF",project:"AtlasPlay",rule:"Aksen dominan tunggal."},
+{name:"Ungu Arena",cat:"Warna",value:"#7A3CFF",project:"AtlasPlay",rule:"Aksen pendukung, hemat."},
+{name:"Magenta Arena",cat:"Warna",value:"#FF00A8",project:"AtlasPlay",rule:"Aksen pendukung, hemat."},
+{name:"Hitam Arena",cat:"Warna",value:"#050505",project:"AtlasPlay",rule:"Latar utama."},
+{name:"Prinsip anti-slop",cat:"Komponen",value:"",project:"Semua proyek",rule:"Satu metafora kuat, satu aksen dominan, detail live, hindari tampilan generik/template."}
+];
+let assets;try{assets=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){assets=seed}
+let editIdx=-1;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(assets))}
+function render(){
+ const q=document.getElementById("q").value.toLowerCase(),cat=document.getElementById("cat").value;
+ document.getElementById("grid").innerHTML=assets.map((a,i)=>({a,i}))
+ .filter(({a})=>(!cat||a.cat===cat)&&JSON.stringify(a).toLowerCase().includes(q))
+ .map(({a,i})=>`<article class="card">
+ ${a.cat==="Warna"&&a.value?`<div class="swatch" style="background:${esc(a.value)}"></div>`:""}
+ ${a.cat==="Font"?`<div class="specimen" style="font-family:'${esc(a.value||a.name)}'">Arena 123</div>`:""}
+ <small>${esc(a.cat)}${a.project?" · "+esc(a.project):""}</small><h3>${esc(a.name)}</h3>
+ ${a.value?`<p><b>${esc(a.value)}</b></p>`:""}<p>${esc(a.rule)}</p>
+ <div class="actions"><button class="ghost" data-copy="${i}">Salin nilai</button>
+ <button class="ghost" data-edit="${i}">Edit</button><button class="ghost" data-del="${i}">Hapus</button></div></article>`).join("")
+ ||"<p>Tidak ada aset yang cocok.</p>";
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(assets[b.dataset.copy].value||assets[b.dataset.copy].name));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Hapus aset ini?")){assets.splice(b.dataset.del,1);save();render()}});
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editIdx=+b.dataset.edit;const a=assets[editIdx];
+  fName.value=a.name;fCat.value=a.cat;fValue.value=a.value;fProject.value=a.project;fRule.value=a.rule;form.classList.add("open")});
+}
+const form=document.getElementById("form");
+document.getElementById("addBtn").onclick=()=>{editIdx=-1;form.reset();form.classList.toggle("open")};
+document.getElementById("cancelBtn").onclick=()=>form.classList.remove("open");
+form.onsubmit=e=>{e.preventDefault();const a={name:fName.value.trim(),cat:fCat.value,value:fValue.value.trim(),project:fProject.value.trim(),rule:fRule.value.trim()};
+ if(editIdx>=0)assets[editIdx]=a;else assets.push(a);save();form.classList.remove("open");render()};
+document.getElementById("q").oninput=render;document.getElementById("cat").onchange=render;
+document.getElementById("mdBtn").onclick=()=>{
+ const md="# Standar Aset Ibra\n\n"+assets.map(a=>`## ${a.name} (${a.cat})\n- Nilai: ${a.value||"-"}\n- Proyek: ${a.project||"-"}\n- Aturan: ${a.rule}`).join("\n\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));a.download="standar-aset-ibra.md";a.click()};
+save();render();
+</script></body></html>
