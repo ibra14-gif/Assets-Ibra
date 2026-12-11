@@ -107,9 +107,20 @@ const seed=[
 {name:"Ungu Arena",cat:"Warna",value:"#7A3CFF",project:"AtlasPlay",rule:"Aksen pendukung, hemat."},
 {name:"Magenta Arena",cat:"Warna",value:"#FF00A8",project:"AtlasPlay",rule:"Aksen pendukung, hemat."},
 {name:"Hitam Arena",cat:"Warna",value:"#050505",project:"AtlasPlay",rule:"Latar utama."},
-{name:"Prinsip Anti-Slop",cat:"Komponen",value:"",project:"Semua proyek",rule:"Satu metafora kuat, satu aksen dominan, detail live, hindari tampilan generik/template."}
+{name:"Prinsip Anti-Slop",cat:"Komponen",value:"",project:"Semua proyek",rule:"Satu metafora kuat, satu aksen dominan, detail live, hindari tampilan generik/template."},
+{name:"Palet Cherry Cola",cat:"Warna",value:"#D4193C",project:"Referensi UI",rule:"Merah gelap kaya & modern. Ramp: #2B010B, #540012, #8F001A, #D4193C, #FF6B7A, #FFE7EA. Sumber: @uiuxaadi."},
+{name:"Palet Glacier Blue",cat:"Warna",value:"#1579E6",project:"Referensi UI",rule:"Biru sejuk segar & modern. Ramp: #0A1F44, #0D3E7C, #1579E6, #5BAFF9, #B9DEFF, #EAF6FF. Sumber: @uiuxaadi."},
+{name:"Palet Pistachio",cat:"Warna",value:"#5B8F43",project:"Referensi UI",rule:"Hijau segar & menenangkan. Ramp: #1B3B1A, #2E5D2C, #5B8F43, #8FCF6A, #C7E9A5, #F3FBE6. Sumber: @uiuxaadi."},
+{name:"Palet Lavender",cat:"Warna",value:"#9671F6",project:"Referensi UI",rule:"Ungu lembut & kreatif. Ramp: #4B2E83, #6C44D9, #9671F6, #BCA6FF, #DDD0FF, #F5F2FF. Sumber: @uiuxaadi."},
+{name:"Palet Tropical Aqua",cat:"Warna",value:"#00B3A6",project:"Referensi UI",rule:"Aqua segar & vibrant. Ramp: #004D4D, #007E7A, #00B3A6, #34DCC7, #A6F4EA, #E8FFFB. Sumber: @uiuxaadi."},
+{name:"Palet Ruby Red",cat:"Warna",value:"#E11D3A",project:"Referensi UI",rule:"Merah berani & modern. Ramp: #5B0A14, #8F0417, #E11D3A, #FF4757, #FFA3AE, #FFE8EB. Sumber: @uiuxaadi."},
+{name:"Palet Desert Sand",cat:"Warna",value:"#A0673A",project:"Referensi UI",rule:"Cokelat hangat, elegan & timeless. Ramp: #3E2A1F, #6B4426, #A0673A, #D9A870, #F4D9B6, #FFF6E8. Sumber: @uiuxaadi."},
+{name:"Palet Electric Cyan",cat:"Warna",value:"#00C2FF",project:"Referensi UI",rule:"Cyan berani & modern. Ramp: #001F2E, #003E5C, #007EA7, #00C2FF, #7BEFFF, #E6FCFF. Sumber: @uiuxaadi."},
+{name:"Palet Olive Luxe",cat:"Warna",value:"#7A9F2A",project:"Referensi UI",rule:"Zaitun kaya & modern. Ramp: #2B3A0A, #4D6B17, #7A9F2A, #B4D658, #D9EC9A, #F5FAE6. Sumber: @uiuxaadi."},
+{name:"Palet Peach Sorbet",cat:"Warna",value:"#FF7A59",project:"Referensi UI",rule:"Peach lembut & modern. Ramp: #7A2E1E, #C24D33, #FF7A59, #FFA98A, #FFD6C2, #FFF4EF. Sumber: @uiuxaadi."}
 ];
 let assets;try{assets=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){assets=seed}
+seed.forEach(s=>{if(!assets.some(a=>a.name===s.name))assets.push(s)});
 let activeCat="",editIdx=-1;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
