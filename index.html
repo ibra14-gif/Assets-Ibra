@@ -44,7 +44,20 @@ section.cat{margin:48px 0}
 .badge-file{position:absolute;top:12px;right:12px;background:var(--magenta);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px}
 .swatch{height:160px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end}
 .swatch .hex{font-family:Anton;font-size:36px}
-.grad{height:160px;background:linear-gradient(90deg,#00d9ff,#7a3cff,#ff00a8)}
+.comp{height:160px;background:var(--surface2);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.comp .kicker{font-family:"Space Grotesk";font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.comp .big{font-family:Anton;font-size:64px;line-height:.95;font-weight:400}
+.comp .big em{font-style:normal;color:var(--accent)}
+.comp .sub{color:var(--dim);font-size:13px;line-height:1.5;margin-top:8px}
+.comp .cols{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;font-family:"Space Grotesk";font-size:12.5px;color:var(--dim)}
+.comp .cols b{color:var(--text);font-weight:500}
+.comp .rows{display:grid;gap:7px;font-size:13.5px}
+.comp .rows span{display:flex;align-items:center;gap:9px;color:var(--dim)}
+.comp .rows svg{flex:none}
+.comp .stack{display:grid;gap:8px}
+.comp .stack span{border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-family:"Space Grotesk";font-size:13px;color:var(--dim)}
+.comp .stack span b{color:var(--accent);font-weight:700;margin-right:8px}
+.comp .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);margin-bottom:12px}
 .checker{height:160px;background:repeating-conic-gradient(#1a2129 0 25%,#12171c 0 50%) 0 0/24px 24px}
 .body{padding:16px}
 .body h3{margin:0 0 8px;font-size:18px}
@@ -136,10 +149,22 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function save(){localStorage.setItem(KEY,JSON.stringify(assets))}
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function summary(){return "# Standar Aset Ibra\n\n"+assets.map(a=>`## ${a.name} (${a.cat})\n- Nilai: ${a.value||"-"}\n- Proyek: ${a.project||"-"}\n- Aturan: ${a.rule}`).join("\n\n")}
+const svgX='<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#ff5a4e" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const svgOk='<svg width="14" height="14" viewBox="0 0 16 14" fill="none" aria-hidden="true"><path d="M1.5 7.5l4.5 4.5L14.5 1.5" stroke="#00d9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function componentPreview(a){
+ const n=a.name.toLowerCase();
+ if(n.includes("prinsip anti-slop"))return `<div class="comp"><div class="dot"></div><div class="big">1<em>×</em> metafora</div><div class="sub">satu aksen dominan · detail live · bukan template</div></div>`;
+ if(n.includes("katalog")||n.includes("efek"))return `<div class="comp"><div class="kicker">Sebut namanya</div><div class="cols"><span><b>01</b> exploded view</span><span><b>06</b> particle portrait</span><span><b>02</b> before-after hero</span><span><b>07</b> image accordion</span><span><b>03</b> liquid distortion</span><span><b>08</b> ASCII animation</span><span><b>04</b> venom button</span><span><b>09</b> 3D parallax</span><span><b>05</b> spiral gallery</span><span><b>10</b> dither explosion</span></div></div>`;
+ if(n.includes("checklist"))return `<div class="comp"><div class="kicker">Penanda AI, hindari</div><div class="rows"><span>${svgX}em dash berlebihan</span><span>${svgX}gradasi ungu generik</span><span>${svgX}bento grid asal</span><span>${svgOk}situs referensi dulu, periksa sendiri</span></div></div>`;
+ if(n.includes("prinsip")){const num=(a.name.match(/\d+/)||[""])[0];return `<div class="comp"><div class="big">${esc(num||"§")}<em>.</em></div><div class="sub">Fitts · Hick · Miller · Doherty · Postel · Jakob · timing di bawah 300ms</div></div>`}
+ if(n.includes("skill"))return `<div class="comp"><div class="kicker">Tiga jenis skill</div><div class="stack"><span><b>01</b>designer / auditor</span><span><b>02</b>animator / prinsip</span><span><b>03</b>library animasi</span></div></div>`;
+ const initials=a.name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+ return `<div class="comp"><div class="kicker">Komponen</div><div class="big">${esc(initials)}<em>.</em></div><div class="sub">${esc(a.project||"Pola UI dan prinsip desain")}</div></div>`;
+}
 function preview(a){
  if(a.cat==="Font")return `<div class="preview">${a.noFile?'<span class="badge-file">File belum diunggah — specimen belum asli</span>':""}<div class="aa" style="font-family:'${esc(a.value||a.name)}'">Aa ${esc(a.name)}</div><div class="sample">Ruang VIP 7 · 21.00–23.00 · Rp40.000</div></div>`;
  if(a.cat==="Warna")return `<div class="swatch" style="background:${esc(a.value)}"><small>${esc(a.project)}</small><div class="hex">${esc(a.value)}</div></div>`;
- if(a.cat==="Komponen")return `<div class="grad"></div>`;
+ if(a.cat==="Komponen")return componentPreview(a);
  return `<div class="checker"></div>`;
 }
 function render(){
