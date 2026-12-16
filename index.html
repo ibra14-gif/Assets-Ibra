@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standar Ibra — Perpustakaan Aset Pribadi</title><link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Archivo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Archivo:wght@100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050505;--surface:#0c0f12;--surface2:#12171c;--text:#f4f7f8;--dim:#8a97a3;--border:#232b33;--accent:#00d9ff;--ungu:#7a3cff;--magenta:#ff00a8;--on-accent:#001318;--radius:14px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
@@ -97,6 +97,60 @@ section.cat{margin:48px 0}
 .torte-fav{background:var(--surface2);align-items:center}
 .fav-tile{width:96px;height:96px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .fav-tile svg{width:74px;height:74px}
+
+/* Animasi teks, digambar ulang sendiri terinspirasi reel @bendoescareer 7 Des 2026 */
+.ta{height:160px;background:var(--surface2);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.ta .kicker{font-family:"Space Grotesk";font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.ta .stage{font-family:Archivo,sans-serif;font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.02em;min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
+.ta .sub{color:var(--dim);font-size:12.5px;margin-top:8px;font-family:"Space Grotesk"}
+.ta-flap{display:flex;gap:4px}
+.ta-flap span{background:#171d24;border:1px solid var(--border);border-radius:6px;width:34px;height:46px;display:grid;place-items:center;font-size:26px;position:relative}
+.ta-flap span:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65)}
+.ta-type{font-family:"Space Grotesk";font-weight:600;font-size:28px}
+.ta-caret{display:inline-block;width:3px;height:30px;background:var(--accent);margin-left:3px;animation:taBlink 1s steps(1) infinite}
+@keyframes taBlink{50%{opacity:0}}
+.ta-scramble{font-family:"Space Grotesk";letter-spacing:.08em}
+.ta-mask{overflow:hidden;display:block}
+.ta-mask>span{display:block;animation:taRise 3.2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes taRise{0%{transform:translateY(110%)}22%,78%{transform:translateY(0)}100%{transform:translateY(-110%)}}
+.ta-grad{background:linear-gradient(90deg,#00d9ff,#7a3cff,#ff00a8,#f2d06b,#00d9ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taFlow 4s linear infinite}
+@keyframes taFlow{to{background-position:300% 0}}
+.ta-stagger span{display:inline-block;opacity:0;animation:taWord 3.6s ease infinite}
+.ta-stagger span:nth-child(2){animation-delay:.25s}.ta-stagger span:nth-child(3){animation-delay:.5s}
+@keyframes taWord{0%{opacity:0;transform:translateY(16px)}18%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+.ta-weight{animation:taWeight 3s ease-in-out infinite alternate}
+@keyframes taWeight{from{font-variation-settings:"wght" 120;letter-spacing:.06em}to{font-variation-settings:"wght" 900;letter-spacing:-.03em}}
+.ta-marker{background:linear-gradient(90deg,rgba(242,208,107,.85),rgba(242,208,107,.85)) left center/0% 62% no-repeat;padding:0 6px;color:var(--text);animation:taMark 3.4s ease infinite}
+@keyframes taMark{0%{background-size:0% 62%}35%,80%{background-size:100% 62%}100%{background-size:0% 62%}}
+.ta-count{font-size:52px;color:var(--accent)}
+.ta-rotate{display:inline-flex;flex-direction:column;height:40px;overflow:hidden;vertical-align:bottom;color:var(--accent)}
+.ta-rotate span{height:40px;line-height:40px;animation:taRot 4.8s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes taRot{0%,22%{transform:translateY(0)}33%,55%{transform:translateY(-40px)}66%,88%{transform:translateY(-80px)}100%{transform:translateY(-120px)}}
+.ta-scroll{animation:taScroll 3.8s ease infinite}
+@keyframes taScroll{0%{opacity:0;transform:translateY(34px);clip-path:inset(100% 0 0 0)}30%,80%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateY(-18px)}}
+.ta-outline{color:transparent;-webkit-text-stroke:1.6px var(--accent);animation:taFill 3.4s ease infinite}
+@keyframes taFill{0%,30%{color:transparent}55%,85%{color:var(--accent)}100%{color:transparent}}
+.ta-glitch{position:relative;animation:taGlitch 1.6s steps(2) infinite}
+.ta-glitch:before,.ta-glitch:after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+.ta-glitch:before{color:#ff00a8;transform:translate(3px,-2px);clip-path:inset(12% 0 48% 0)}
+.ta-glitch:after{color:#00d9ff;transform:translate(-3px,2px);clip-path:inset(55% 0 8% 0)}
+@keyframes taGlitch{0%,86%{transform:none}88%{transform:translate(2px,1px) skewX(-4deg)}92%{transform:translate(-3px,-1px)}96%{transform:translate(1px,0) skewX(3deg)}100%{transform:none}}
+.ta-path{width:230px;height:96px;animation:taSpin 14s linear infinite;transform-origin:50% 50%}
+.ta-path text{font-family:Archivo,sans-serif;font-weight:800;font-size:19px;letter-spacing:3px;fill:var(--text)}
+@keyframes taSpin{to{transform:rotate(360deg)}}
+.ta-squig{position:relative;padding-bottom:12px}
+.ta-squig svg{position:absolute;left:0;bottom:0;width:100%;height:10px}
+.ta-squig path{stroke:var(--magenta);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;animation:taSquig 3s ease infinite}
+@keyframes taSquig{0%{stroke-dashoffset:220}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-220}}
+.ta-3d{color:#fff;text-shadow:1px 1px 0 #7a3cff,2px 2px 0 #6a2fe0,3px 3px 0 #5a24c4,4px 4px 0 #4a1ba8,5px 5px 0 #3a128c,7px 7px 14px rgba(0,0,0,.55);animation:taDepth 3.4s ease-in-out infinite alternate}
+@keyframes taDepth{from{transform:perspective(500px) rotateX(8deg) rotateY(-10deg)}to{transform:perspective(500px) rotateX(-4deg) rotateY(10deg)}}
+.ta-textmask{background:linear-gradient(120deg,#00d9ff,#25bdb4 30%,#f2d06b 55%,#ff00a8 80%,#7a3cff);background-size:250% 250%;-webkit-background-clip:text;background-clip:text;color:transparent;font-size:46px;animation:taFlow 5s linear infinite}
+.ta-strike{position:relative;color:var(--dim)}
+.ta-strike:after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:4px;background:#ff5a4e;border-radius:2px;transform:scaleX(0);transform-origin:left;animation:taStrike 3.6s ease infinite}
+.ta-replace{color:var(--accent);margin-left:12px;opacity:0;animation:taReplace 3.6s ease infinite}
+@keyframes taStrike{0%,18%{transform:scaleX(0)}38%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes taReplace{0%,42%{opacity:0;transform:translateY(12px)}58%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ta *{animation:none!important}}
 @media(max-width:640px){.cat-head .hint{display:none}.wrap{padding:0 16px}}
 </style></head><body>
 <header class="hero"><div class="glow"></div><div class="wrap">
@@ -173,8 +227,25 @@ const seed=[
 {name:"Penyu dan Ombak Torte",cat:"Komponen",value:"SVG gambar ulang",project:"Torte Coffee",rule:"Elemen visual khas Torte yang digambar ulang sendiri sebagai SVG, bukan logo resmi: penyu turquoise berenang pelan di atas dua lapis ombak, matahari kuning pucat, awan putih. Penyu melambangkan pelan tapi pasti, geraknya lambat dan halus, hormati prefers-reduced-motion. Ombak jadi pembatas antar bagian, bukan hiasan tempelan."},
 {name:"Latar Pantai Torte",cat:"Komponen",value:"linear-gradient langit ke pasir",project:"Torte Coffee",rule:"Latar cerah berlapis: langit #D9F4FA di atas, krem pasir #F4E7D7 dan #FDF0D2 di bawah, matahari #F2D06B, awan putih, ombak turquoise di tepi bawah. Tiap bagian halaman bergeser nuansa langit, laut, lalu pasir, tanpa mode gelap."},
 {name:"Badge Halal Torte",cat:"Komponen",value:"pill langit ke pasir",project:"Torte Coffee",rule:"Gaya badge sertifikasi yang menyatu dengan desain cerah: pill gradasi langit #D9F4FA ke pasir #FDF0D2, garis turquoise #25BDB4, ikon perisai teal #1E7A76, teks deep teal #0F4C4F, nomor sertifikat ditulis apa adanya. Bukan kartu teal gelap dan bukan stempel magenta. Logo halal resminya sendiri tidak disimpan di sini, ambil dari sumber resmi bila dipakai."},
-{name:"Favicon Penyu Torte",cat:"Logo",value:"SVG penyu turquoise",project:"Torte Coffee",rule:"Favicon tab browser: penyu turquoise gambar ulang di atas latar putih membulat, theme-color #1FB4D2. Bukan berkas logo resmi Torte, jadi hanya untuk demo dan mockup, minta berkas resmi ke brand sebelum dipakai produksi."}
-
+{name:"Favicon Penyu Torte",cat:"Logo",value:"SVG penyu turquoise",project:"Torte Coffee",rule:"Favicon tab browser: penyu turquoise gambar ulang di atas latar putih membulat, theme-color #1FB4D2. Bukan berkas logo resmi Torte, jadi hanya untuk demo dan mockup, minta berkas resmi ke brand sebelum dipakai produksi."},
+{name:"Animasi Teks: Split Flap",cat:"Komponen",value:"JS ubin huruf",project:"Animasi Teks",rule:"Papan keberangkatan bandara: tiap ubin huruf berputar melewati alfabet lalu mendarat satu-satu dari kiri. Cocok status, hitung mundur, dan label hero. Satu kata pendek saja, bunyi visualnya sudah ramai. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Typewriter",cat:"Komponen",value:"JS ketik dan hapus",project:"Animasi Teks",rule:"Teks diketik huruf demi huruf dengan kursor berkedip, lalu dihapus dan diganti kalimat berikutnya. Cocok terminal, chat, dan janji produk bergantian. Kecepatan tidak rata terasa lebih manusiawi. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Scramble Decode",cat:"Komponen",value:"JS acak lalu kunci",project:"Animasi Teks",rule:"Huruf acak berputar lalu terkunci jadi kata asli dari kiri ke kanan, rasa dekripsi. Cocok keamanan, data, dan teknologi. Jangan untuk teks panjang, melelahkan dibaca. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Mask Rise",cat:"Komponen",value:"CSS overflow mask",project:"Animasi Teks",rule:"Baris teks naik dari balik masker tak terlihat, bersih dan editorial. Cocok judul hero per baris. Beri jeda antar baris supaya ritmenya terasa disengaja. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Gradient Flow",cat:"Komponen",value:"CSS background-clip",project:"Animasi Teks",rule:"Gradasi warna mengalir di dalam huruf. Cocok satu kata aksen di judul. Warna gradasi harus dari palet brand, bukan pelangi asal, dan kontrasnya tetap terbaca. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Word Stagger",cat:"Komponen",value:"CSS delay per kata",project:"Animasi Teks",rule:"Kata muncul bergantian naik dengan jeda pendek, kalimat terasa disusun di depan mata. Cocok pernyataan singkat tiga sampai enam kata. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Variable Weight",cat:"Komponen",value:"CSS font-variation-settings",project:"Animasi Teks",rule:"Berat huruf variable font bernapas dari tipis ke sangat tebal. Butuh variable font seperti Archivo rentang 100 sampai 900. Cocok logo teks dan kata tunggal besar. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Marker Highlight",cat:"Komponen",value:"CSS background-size sweep",project:"Animasi Teks",rule:"Stabilo menyapu kata kunci seperti ditandai tangan. Cocok menyorot satu frasa penting di paragraf atau judul. Warna stabilo kontras dengan teks di atasnya. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Number Count-Up",cat:"Komponen",value:"JS hitung naik",project:"Animasi Teks",rule:"Angka berhitung naik ke nilai akhir saat masuk layar. Cocok statistik yang memang benar dan bersumber. Durasi sekitar satu detik, jangan mengarang angka demi efek. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Rotating Word",cat:"Komponen",value:"CSS geser vertikal",project:"Animasi Teks",rule:"Satu kata dalam kalimat berganti-ganti naik turun, misalnya untuk siapa atau manfaat apa. Kata pengganti harus sejajar makna dan panjangnya mirip supaya layout tidak melompat. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Scroll Reveal",cat:"Komponen",value:"CSS clip dan translate",project:"Animasi Teks",rule:"Teks terungkap saat digulir masuk viewport, naik sambil membuka. Di pratinjau ini diulang sebagai simulasi. Di situs asli picu sekali dengan IntersectionObserver, jangan diulang tiap gulir. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Outline to Fill",cat:"Komponen",value:"CSS text-stroke",project:"Animasi Teks",rule:"Huruf garis luar saja lalu terisi warna penuh. Cocok kata besar dekoratif dan transisi bagian. Pastikan keadaan outline tetap terbaca di latarnya. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: RGB Glitch",cat:"Komponen",value:"CSS text-shadow berlapis",project:"Animasi Teks",rule:"Salinan merah muda dan cyan bergeser sesaat seperti sinyal rusak. Cocok tema gaming dan keamanan, hemat: glitch singkat lalu tenang, jangan berkedip terus. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Text on a Path",cat:"Komponen",value:"SVG textPath",project:"Animasi Teks",rule:"Teks mengikuti jalur melingkar dan berputar pelan, seperti stempel atau lencana. Cocok badge melingkar dan penanda gulir. Jaga jarak huruf supaya tidak bertabrakan. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Squiggle Underline",cat:"Komponen",value:"SVG path dash",project:"Animasi Teks",rule:"Garis bawah bergelombang digambar sendiri di bawah kata kunci, rasa coretan tangan. Cocok aksen playful satu kata. Warna garis dari palet aksen, bukan dekorasi di semua tautan. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: 3D Extrude",cat:"Komponen",value:"CSS text-shadow bertumpuk",project:"Animasi Teks",rule:"Huruf punya kedalaman ekstrusi bayangan berlapis dan miring halus mengikuti perspektif. Cocok judul poster dan kata tunggal. Kedalaman searah cahaya yang konsisten. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Text Mask",cat:"Komponen",value:"CSS background-clip gambar",project:"Animasi Teks",rule:"Gambar atau gradasi hidup di dalam bentuk huruf, huruf jadi jendela. Cocok kata sangat besar. Isi masker harus tetap membuat huruf terbaca, uji di ukuran kecil. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."},
+{name:"Animasi Teks: Strike and Replace",cat:"Komponen",value:"CSS garis coret",project:"Animasi Teks",rule:"Kata lama dicoret lalu kata baru muncul di sampingnya, menunjukkan perubahan sikap atau harga. Cocok sebelum sesudah dan koreksi janji. Kata yang dicoret tetap harus terbaca. Sumber inspirasi: reel @bendoescareer 7 Des 2026, 18 animasi teks. Pratinjau dan kode di sini digambar ulang sendiri dengan CSS dan JavaScript sederhana, bukan menyalin kode pembuatnya. Skill yang disebut di bio pembuatnya mengarah ke useamoeba.com, produk Amoeba, bukan berkas skill publik berlisensi jelas, jadi tidak diunduh. Hormati prefers-reduced-motion dan pakai maksimal satu animasi teks dominan per layar."}
 ];
 let assets;try{assets=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){assets=seed}
 seed.forEach(s=>{if(!assets.some(a=>a.name===s.name))assets.push(s)});
@@ -187,7 +258,54 @@ function summary(){return "# Standar Aset Ibra\n\n"+assets.map(a=>`## ${a.name} 
 const svgX='<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#ff5a4e" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const svgOk='<svg width="14" height="14" viewBox="0 0 16 14" fill="none" aria-hidden="true"><path d="M1.5 7.5l4.5 4.5L14.5 1.5" stroke="#00d9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const turtleSvg=(body,belly)=>`<svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="92" cy="72" rx="58" ry="40" fill="${body}"/><ellipse cx="92" cy="72" rx="40" ry="27" fill="${belly}"/><circle cx="158" cy="58" r="15" fill="${body}"/><circle cx="163" cy="54" r="2.6" fill="#0f4c4f"/><ellipse cx="52" cy="104" rx="20" ry="9" fill="${body}" transform="rotate(28 52 104)"/><ellipse cx="128" cy="106" rx="20" ry="9" fill="${body}" transform="rotate(-24 128 106)"/><path d="M70 52q22-12 44 0M62 74q30-14 60 0" stroke="${body}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/></svg>`;
+
+function textAnimPreview(a){
+ const n=a.name.toLowerCase(),wrap=(k,stage,sub)=>`<div class="ta"><div class="kicker">${k}</div><div class="stage">${stage}</div><div class="sub">${sub}</div></div>`;
+ if(n.includes("split flap"))return wrap("01 · Split flap",`<span class="ta-flap" data-ta="flap" data-word="BOARDING">${"BOARDING".split("").map(c=>`<span>${c}</span>`).join("")}</span>`,"ubin berputar lalu mendarat");
+ if(n.includes("typewriter"))return wrap("02 · Typewriter",`<span class="ta-type"><span data-ta="type"></span><span class="ta-caret"></span></span>`,"ketik, jeda, hapus, ganti");
+ if(n.includes("scramble"))return wrap("03 · Scramble decode",`<span class="ta-scramble" data-ta="scramble" data-word="DECRYPT">DECRYPT</span>`,"acak lalu terkunci");
+ if(n.includes("mask rise"))return wrap("04 · Mask rise",`<span class="ta-mask"><span>Make it move.</span></span>`,"naik dari balik masker");
+ if(n.includes("gradient flow"))return wrap("05 · Gradient flow",`<span class="ta-grad">Vibrant</span>`,"gradasi mengalir di huruf");
+ if(n.includes("word stagger"))return wrap("06 · Word stagger",`<span class="ta-stagger"><span>Design</span> <span>that</span> <span>sells.</span></span>`,"kata muncul bergantian");
+ if(n.includes("variable weight"))return wrap("07 · Variable weight",`<span class="ta-weight">Weight</span>`,"tipis ke sangat tebal");
+ if(n.includes("marker highlight"))return wrap("08 · Marker highlight",`<span class="ta-marker">Highlight</span>`,"stabilo menyapu kata");
+ if(n.includes("count-up"))return wrap("09 · Number count-up",`<span class="ta-count" data-ta="count">0</span>`,"angka berhitung naik");
+ if(n.includes("rotating word"))return wrap("10 · Rotating word",`<span>Ship it&nbsp;<span class="ta-rotate"><span>faster</span><span>better</span><span>sooner</span><span>faster</span></span></span>`,"satu kata berganti-ganti");
+ if(n.includes("scroll reveal"))return wrap("11 · Scroll reveal",`<span class="ta-scroll">Reveal on scroll</span>`,"terungkap saat masuk layar");
+ if(n.includes("outline to fill"))return wrap("12 · Outline to fill",`<span class="ta-outline">Outline</span>`,"garis luar lalu terisi");
+ if(n.includes("rgb glitch"))return wrap("13 · RGB glitch",`<span class="ta-glitch" data-text="GLITCH">GLITCH</span>`,"salinan RGB bergeser sesaat");
+ if(n.includes("text on a path"))return `<div class="ta"><div class="kicker">14 · Text on a path</div><div class="stage" style="justify-content:center"><svg class="ta-path" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="taCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#taCircle">TEXT ON A PATH · ARAHKU · </textPath></text></svg></div></div>`;
+ if(n.includes("squiggle"))return wrap("15 · Squiggle underline",`<span class="ta-squig">Underline<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q14 1 26 6 T50 6 T74 6 T98 6 T122 6 T146 6 T170 6 T194 6"/></svg></span>`,"garis gelombang digambar sendiri");
+ if(n.includes("3d extrude"))return wrap("16 · 3D extrude",`<span class="ta-3d">DEPTH</span>`,"kedalaman bayangan berlapis");
+ if(n.includes("text mask"))return wrap("17 · Text mask",`<span class="ta-textmask">MASK</span>`,"huruf jadi jendela gambar");
+ if(n.includes("strike and replace"))return wrap("18 · Strike and replace",`<span><span class="ta-strike">Cheap</span><span class="ta-replace">Premium</span></span>`,"dicoret lalu diganti");
+ return null;
+}
+let taTimers=[];
+function initTextAnims(){
+ taTimers.forEach(clearInterval);taTimers=[];
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$";
+ document.querySelectorAll('[data-ta="flap"]').forEach(el=>{
+  const word=el.dataset.word,tiles=[...el.children];let step=0;
+  taTimers.push(setInterval(()=>{step=(step+1)%28;tiles.forEach((t,i)=>{t.textContent=step>i*2+8?word[i]:chars[Math.floor(Math.random()*chars.length)]})},90));
+ });
+ document.querySelectorAll('[data-ta="type"]').forEach(el=>{
+  const words=["Hello, world","Halo, Tama","Ship it."];let w=0,i=0,del=false;
+  taTimers.push(setInterval(()=>{const word=words[w];i+=del?-1:1;el.textContent=word.slice(0,i);
+   if(!del&&i===word.length){del=true;i+=6}else if(del&&i<=0){del=false;w=(w+1)%words.length;i=0}},85));
+ });
+ document.querySelectorAll('[data-ta="scramble"]').forEach(el=>{
+  const word=el.dataset.word;let frame=0;
+  taTimers.push(setInterval(()=>{frame=(frame+1)%34;el.textContent=word.split("").map((c,i)=>frame>i*3+6?c:chars[Math.floor(Math.random()*chars.length)]).join("")},70));
+ });
+ document.querySelectorAll('[data-ta="count"]').forEach(el=>{
+  let v=0;taTimers.push(setInterval(()=>{v=v>=100?0:v+2;el.textContent=v+"%"},45));
+ });
+}
+
 function componentPreview(a){
+ const ta=textAnimPreview(a);if(ta)return ta;
  const n=a.name.toLowerCase();
  if(n.includes("penyu dan ombak"))return `<div class="torte torte-sea"><div class="cap">Pelan-pelan saja<small>penyu, ombak, matahari</small></div>${turtleSvg("#0f4c4f","#d9f4fa")}</div>`;
  if(n.includes("latar pantai"))return `<div class="torte torte-beach"><div class="sun"></div><div class="cloud"></div><div class="cap">Langit ke pasir<small>#D9F4FA menuju #F4E7D7</small></div><svg class="waves" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 Q50 14 100 34 T200 34 T300 34 T400 34 V64 H0Z" fill="#25bdb4" opacity=".55"/><path d="M0 46 Q50 28 100 46 T200 46 T300 46 T400 46 V64 H0Z" fill="#1fb4d2"/></svg></div>`;
@@ -240,6 +358,7 @@ function render(){
  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(assets[b.dataset.copy].value);toast("Nilai disalin")});
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Hapus aset ini?")){assets.splice(b.dataset.del,1);save();render();toast("Aset dihapus")}});
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(+b.dataset.edit));
+ initTextAnims();
 }
 function openForm(idx,cat){
  editIdx=idx;$("form").reset();
